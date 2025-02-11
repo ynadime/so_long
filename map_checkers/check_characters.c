@@ -46,7 +46,7 @@ size_t	check_collectibles(t_data *data)
 		y++;
 	}
 	if (collectibles < 1)
-		return (printerr("Error\nNo chests were found on the map!"), 1);
+		return (printerr("Error\nNo crystals were found on the map!"), 1);
 	data->total_collectibles = collectibles;
 	return (0);
 }
@@ -91,8 +91,8 @@ size_t	check_player(t_data *data)
 		{
 			if (data->map[y][x] == 'P')
 			{
-				data->player_x = x;
-				data->player_y = y;
+				data->player.x = x;
+				data->player.y = y;
 				player++;
 			}
 			x++;

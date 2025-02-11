@@ -14,14 +14,16 @@ size_t	load_images(t_data *data)
 			&data->tile_size, &data->tile_size);
 	data->img_wall = mlx_xpm_file_to_image(data->mlx, "assets/wall.xpm",
 			&data->tile_size, &data->tile_size);
-	data->img_collectible = mlx_xpm_file_to_image(data->mlx, "assets/chest.xpm",
+	data->img_collectible = mlx_xpm_file_to_image(data->mlx, "assets/crystal.xpm",
 			&data->tile_size, &data->tile_size);
 	data->img_player = mlx_xpm_file_to_image(data->mlx, "assets/player.xpm",
 			&data->tile_size, &data->tile_size);
-	data->img_exit = mlx_xpm_file_to_image(data->mlx, "assets/door.xpm",
-			&data->tile_size, &data->tile_size);
+	data->img_inactive_exit = mlx_xpm_file_to_image(data->mlx, "assets/idoor.xpm",
+		&data->tile_size, &data->tile_size);
+	data->img_active_exit = mlx_xpm_file_to_image(data->mlx, "assets/adoor.xpm",
+		&data->tile_size, &data->tile_size);	
 	if (!(data->img_floor || data->img_wall || data->img_collectible
-			|| data->img_player || data->img_exit))
+			|| data->img_player))
 		return (1);
 	return (0);
 }
@@ -44,15 +46,15 @@ int	main(int ac, char **av)
 {
 	t_data data;
 
-	data.chests_collected = 0;
+	data.crystals_collected = 0;
 	if (ac != 2)
 	{
-		printerr("Error\ninvalid number of arguments!");
+		printerr("Error\nInvalid number of arguments!");
 		exit(1);
 	}
 	if (ft_strncmp(&av[1][ft_strlen(av[1]) - 4], ".ber", 4))
 	{
-		printerr("Your file's name must end with .ber!");
+		printerr("Error\nInvalid file name!");
 		exit(1);
 	}
 	load_map(av[1], &data);

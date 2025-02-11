@@ -14,6 +14,13 @@
 #define MAX_WIDTH 1920
 #define MAX_HEIGHT 1080
 
+typedef struct s_player
+{
+    int x;
+    int y;
+} t_player;
+
+
 typedef struct s_data
 {
     void* mlx;
@@ -22,19 +29,19 @@ typedef struct s_data
     void *img_wall;
     void *img_player;
     void *img_collectible;
-    void *img_exit;
+    void *img_inactive_exit;
+    void *img_active_exit;
+
     int tile_size;
     char **map;
     char **map_cpy;
     size_t width;
     size_t height;
     size_t total_collectibles;
-    size_t chests_collected;
-    int player_x;
-    int player_y;
+    size_t crystals_collected;
+    t_player player;
     int player_moves;
 } t_data;
-
 
 void load_map(char *map_path, t_data *data);
 void check_map(t_data *data);
@@ -50,8 +57,6 @@ void move_up(t_data *data);
 void move_down(t_data *data);
 void move_left(t_data *data);
 void move_right(t_data *data);
-
-
 
 
 

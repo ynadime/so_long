@@ -14,7 +14,7 @@ size_t	free_map_cpy(t_data *data)
 	return (1);
 }
 
-size_t	copy_map(t_data *data)
+size_t	create_map_cpy(t_data *data)
 {
 	size_t	i;
 
@@ -54,7 +54,7 @@ size_t	check_if_reachable(t_data *data)
 	int	x;
 	int	y;
 
-	flood_fill(data, data->player_x, data->player_y, data->map_cpy);
+	flood_fill(data, data->player.x, data->player.y, data->map_cpy);
 	y = 0;
 	while (data->map[y])
 	{
@@ -83,7 +83,7 @@ size_t	check_path(t_data *data)
 	data->map_cpy = (char **)malloc(sizeof(char *) * (data->height + 1));
 	if (!data->map_cpy)
 		return (perror("Error\n"), 1);
-	if (copy_map(data))
+	if (create_map_cpy(data))
 		return (free_map(data));
 	if (check_if_reachable(data))
 		return (free_map(data));
